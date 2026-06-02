@@ -1,0 +1,39 @@
+$color-orange: #ff5722;
+$color-dark: #2c2c2c;
+$color-white: #ffffff;
+$color-gray-text: #666666;
+$color-gray-bg: #f5f5f7;
+$color-border: #e5e5e7;
+
+$font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+
+$transition-base: all 0.3s ease-in-out;
+$shadow-card: 0 4px 20px rgba(0, 0, 0, 0.05);
+
+$breakpoint-xs: 0;
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+$breakpoint-xl: 1200px;
+$breakpoint-xxl: 1400px;
+
+$fs-4xl: clamp(48px, 5vw, 96px);
+$fs-3xl: clamp(34px, 3.2vw, 68px);
+$fs-2xl: clamp(20px, 1.6vw, 32px);
+$fs-lg: clamp(16px, 1.1vw, 20px);
+$fs-md: clamp(14px, 0.95vw, 18px);
+$fs-sm: clamp(12px, 0.8vw, 14px);
+
+$feature-clip-light: polygon(
+  0% 30%,
+  100% 0%,
+  100% 70%,
+  0% 100%
+);
+$water-clip: polygon(
+  0 170px,
+  100% 0,
+  100% 100%,
+  0 100%
+);
+

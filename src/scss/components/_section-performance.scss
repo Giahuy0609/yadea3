@@ -1,0 +1,59 @@
+@use '../abstract/variables' as v;
+@use '../abstract/mixins' as m;
+.section-performance {
+height: 16.66vw;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    min-height: 320px;
+    position: relative;
+    width: 100%;
+    background-color: #AAA;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+  .main-content {
+    width: 100% !important; 
+    max-width: 1200px; 
+    padding: 0 4%; 
+    
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin: 0 auto !important;
+    
+    .img-holder {
+      width: 100%;
+      max-width: 550px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      
+      img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        display: block;
+        
+        transform: translateY(4px) !important; 
+      }
+    }
+  }
+
+  @include m.respond-down('md') {
+    height: auto !important;
+    min-height: auto !important;
+    padding: 60px 0 40px 0 !important;
+
+    .main-content {
+      .img-holder {
+        max-width: 80% !important;
+        
+        img {
+          transform: none !important;
+        }
+      }
+    }
+  }
+}

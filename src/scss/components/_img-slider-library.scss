@@ -1,0 +1,106 @@
+$grid-positions-g1-g3: (
+  1: (col: "1 / span 2", row: "1 / span 2"),
+  2: (col: "1",          row: "3 / span 3"),
+  3: (col: "3",          row: "1 / span 3"),
+  4: (col: "3 / span 2", row: "4 / span 2"),
+  5: (col: "2",          row: "3 / span 2"),
+  6: (col: "2",          row: "5"),
+  7: (col: "5 / span 2", row: "4 / span 2"),
+  8: (col: "6",          row: "1 / span 3"),
+  9: (col: "4 / span 2", row: "1 / span 3")
+);
+
+$grid-positions-g2: (
+  1: (col: "1",          row: "1 / span 2"),
+  2: (col: "1",          row: "3 / span 3"),
+  3: (col: "2 / span 2", row: "1 / span 3"),
+  4: (col: "2",          row: "4 / span 2"),
+  5: (col: "3 / span 2", row: "4 / span 2"),
+  6: (col: "4",          row: "1 / span 3"),
+  7: (col: "5",          row: "1 / span 3"),
+  8: (col: "6",          row: "1 / span 2"),
+  9: (col: "5 / span 2", row: "4 / span 2"),
+  10:(col: "6",          row: "3")
+);
+
+.section-images-library {
+  .image-slider-viewport {
+    width: 100vw;
+    height: 40vw;
+    background-color: #CCC;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+
+    .slider-track-holder {
+      position: absolute;
+      width: 300%;
+      height: 100%;
+      animation: infiniteGalleryScroll 36s linear infinite;
+      will-change: transform;
+    }
+
+    .image-list-group {
+      position: absolute;
+      width: calc(100% / 3);
+      height: 100%;
+      top: 0;
+      display: grid;
+      gap: 5px;
+      padding: 5px 2.5px;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(5, 1fr);
+
+      .img-item {
+        background: {
+          color: rgba(#000, 0.4);
+          size: cover;
+          position: center;
+        }
+        cursor: pointer;
+        transition: transform 0.3s ease;
+
+        &:hover {
+          transform: scale(1.02);
+          z-index: 2;
+        }
+      }
+
+      &.group-1, &.group-3 {
+        left: 0;
+        @each $index, $pos in $grid-positions-g1-g3 {
+          .img-pos-#{$index} {
+            grid-column: unquote(map-get($pos, col));
+            grid-row: unquote(map-get($pos, row));
+          }
+        }
+      }
+
+      &.group-2 {
+        left: 33.3333%;
+        @each $index, $pos in $grid-positions-g2 {
+          .img-pos-#{$index} {
+            grid-column: unquote(map-get($pos, col));
+            grid-row: unquote(map-get($pos, row));
+          }
+        }
+      }
+
+      &.group-3 {
+        left: 66.6666%;
+      }
+    }
+  }
+
+  @media (max-width: 767px) {
+    .image-slider-viewport {
+      width: 260vw;
+      height: 110vw;
+    }
+  }
+}
+
+@keyframes infiniteGalleryScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-66.6666%); }
+}

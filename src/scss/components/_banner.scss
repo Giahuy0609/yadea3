@@ -1,0 +1,388 @@
+@use '../abstract/variables' as variables;
+@use '../abstract/mixins' as mixins;
+
+.banner {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  margin-top: 70px;
+  overflow: hidden;
+  background-color: variables.$color-gray-bg;
+
+  display: flex;
+  align-items: center;
+
+  &__bg,
+  &__bg img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    z-index: 1;
+  }
+
+  .container {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 1440px;
+
+    margin: 0 auto;
+    padding: 0 6%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: clamp(40px, 8vw, 120px);
+  }
+
+  &__content {
+    position: relative;
+      display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transform: translateY(-40px);
+    z-index: 3;
+
+    flex: 0 1 42%;
+    max-width: 460px;
+  }
+
+  &__logo {
+    width: 100%;
+    max-width: clamp(320px, 35vw, 560px);
+
+    height: auto;
+    display: block;
+
+    margin-bottom: 10px;
+  }
+
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+    min-width: 80px;
+    height: 30px;
+
+    padding: 0 30px;
+
+    border-radius: 999px;
+    border: 2px solid #fec934;
+
+    background: variables.$color-white;
+    color: #fec934;
+
+    line-height: 1;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: 0.25s ease;
+
+    box-shadow: 0 4px 14px rgba(#fec934, 0.18);
+
+    img, i, svg {
+      display: block;
+      flex-shrink: 0;
+      margin: 0;
+    }
+
+    &:hover {
+      background: #fec934;
+      color: #fff;
+
+      transform: translateY(-2px);
+
+      box-shadow: 0 8px 20px rgba(#fec934, 0.3);
+    }
+  }
+
+  &__bike {
+    position: relative;
+    z-index: 10;
+
+    flex: 0 1 auto;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+
+    transform: translate(0, 80px) !important;
+
+    transition: transform 0.3s ease;
+
+    img {
+       width: 100%;
+ max-width: clamp(320px, 32vw, 350px);
+
+      height: auto;
+      display: block;
+
+      filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.15));
+    }
+  }
+
+  @media (max-width: 981px) {
+    min-height: auto;
+    padding: 80px 0 40px;
+
+    .container {
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+
+      text-align: center;
+
+      gap: 24px;
+
+      padding: 0 24px;
+    }
+
+    &__content {
+      order: 1;
+
+      flex: unset;
+      max-width: 100%;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    &__logo {
+      max-width: 420px;
+      margin-bottom: 18px;
+    }
+
+    &__bike {
+      order: 2;
+
+      flex: unset;
+
+      width: 100%;
+      max-width: 520px;
+
+      margin: 0 auto;
+
+      transform: none;
+
+      img {
+        width: 100%;
+        max-width: 100%;
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    padding: 60px 0 20px;
+
+    .container {
+      gap: 16px;
+      padding: 0 20px;
+    }
+
+    &__logo {
+      width: 90%;
+      max-width: 320px;
+      margin-bottom: 14px;
+    }
+
+    &__cta {
+      min-width: 140px;
+      height: 38px;
+
+      font-size: 13px;
+      padding: 0 24px;
+    }
+
+    &__bike {
+      width: 100%;
+      max-width: 380px;
+
+      img {
+        width: 100%;
+        max-width: none;
+      }
+    }
+  }
+
+  @media (max-width: 480px) {
+    padding: 50px 0 10px;
+
+    .container {
+      padding: 0 16px;
+    }
+
+    &__logo {
+      max-width: 260px;
+    }
+
+    &__bike {
+      max-width: 300px;
+
+      img {
+        width: 100%;
+      }
+    }
+
+    &__cta {
+      height: 36px;
+      padding: 0 20px;
+
+      font-size: 12px;
+    }
+  }
+}
+
+.divider {
+  position: relative;
+
+  width: 100%;
+  height: clamp(220px, 35vw, 480px);
+
+  overflow: hidden;
+
+  background-size: cover;
+  background-position: center;
+  background-color: #aaa;
+
+  @include mixins.flex-center;
+
+  &__title-img {
+    width: 100%;
+    max-width: clamp(280px, 30vw, 450px);
+
+    height: auto;
+    object-fit: contain;
+
+    z-index: 2;
+  }
+
+  @media (max-width: 768px) {
+    height: 220px;
+
+    &__title-img {
+      max-width: 65%;
+    }
+  }
+
+  @media (max-width: 480px) {
+    height: 180px;
+
+    &__title-img {
+      max-width: 75%;
+    }
+  }
+}
+
+.intro {
+  width: 100%;
+
+  padding: clamp(40px, 6vw, 80px) 0;
+
+  background: variables.$color-white;
+
+  .container {
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+    padding: 0 24px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__content {
+    width: 100%;
+    max-width: 700px;
+
+    margin: 0 auto clamp(24px, 4vw, 40px);
+
+    text-align: center;
+
+    .title-h3 {
+      font-size: 27px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: variables.$color-dark;
+    }
+
+    .title-h4 {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 18px;
+      color: variables.$color-dark;
+    }
+
+    .desc-p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: variables.$color-dark;
+    }
+
+    @include mixins.respond-down('lg') {
+      .title-h3 {
+        font-size: 16px;
+        margin-bottom: 8px;
+      }
+      .title-h4 {
+        font-size: 14px;
+        margin-bottom: 12px;
+      }
+      .desc-p {
+        font-size: 10px;
+        line-height: 1.6;
+      }
+    }
+  }
+
+  &__gallery {
+    width: 100%;
+    max-width: 700px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: clamp(12px, 2vw, 20px);
+
+    img {
+      width: 100%;
+      height: auto;
+
+      display: block;
+
+      border-radius: 14px;
+
+      object-fit: cover;
+
+      box-shadow: variables.$shadow-card;
+
+      transition: transform 0.3s ease;
+
+      &:hover {
+        transform: scale(1.02);
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    .container {
+      padding: 0 20px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    &__gallery img {
+      border-radius: 8px;
+    }
+  }
+}

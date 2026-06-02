@@ -1,0 +1,38 @@
+// ==========================================================
+// ABSTRACTS (PHẢI ĐỨNG ĐẦU TUYỆT ĐỐI)
+// ==========================================================
+@use './abstract/variables' as v;
+@use './abstract/mixins' as m;
+@use './abstract/typography';
+
+// ==========================================================
+// COMPONENTS (CHỈ @use)
+// ==========================================================
+@use './components/header';
+@use './components/banner';
+@use './components/features';
+@use './components/control';
+@use './components/specs';
+@use './components/footer';
+@use './components/section-performance';
+@use './components/driving-position';
+@use './components/screen-display';
+@use './components/easy-control';
+@use './components/anti-thief';
+
+@use './components/_save-energy';
+@use './components/protection';
+@use './components/divider';
+@use './components/img-slider-library';
+@use './components/spec-color-slider';
+@use './components/new-slider';
+
+// ==========================================================
+// GLOBAL CSS (CHỈ ĐƯỢC VIẾT SAU @use)
+// ==========================================================
+html {
+  font-family: v.$font-sans;
+  font-size: 16px; // Đưa về chuẩn 16px để đơn vị rem hoạt động chính xác
+  box-sizing: border-box;
+  overflow-x: hidden;
+}

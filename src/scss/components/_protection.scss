@@ -1,0 +1,171 @@
+@use '../abstract/variables' as v;
+@use '../abstract/mixins' as m;
+.section-protection {
+  position: relative;
+  width: 100%;
+  padding: 80px 0;
+  background: #f3c9ad;
+  overflow: hidden;
+
+  .container {
+    width: min(1200px, 100%);
+    margin: 0 auto;
+  }
+
+  .protection-header {
+    text-align: center;
+    margin-bottom: 50px;
+
+    .title-h3 {
+      font-size: 27px;
+      font-weight: 800;
+      color: v.$color-dark;
+      margin-bottom: 10px;
+    }
+
+    .title-h4 {
+      font-size: 22px;
+      font-weight: 600;
+      color: v.$color-dark;
+    }
+  }
+
+  /* GRID SYSTEM */
+  .protection-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    justify-content: center;
+    justify-items: center; // Đảm bảo các item luôn được căn giữa trong grid track
+    // flex-wrap: wrap; // Thuộc tính này không áp dụng cho display: grid
+    align-items: stretch;
+  }
+
+  /* CARD ITEM */
+  .protection-item {
+    display: flex;
+    flex-direction: column;
+    border-radius: 32px; // Bo cong mềm mại theo đúng thiết kế ảnh mẫu
+    overflow: hidden;
+    background: #ffeec9; // Lớp nền vàng kem nhạt tiệp màu hoàn toàn với khối text dưới
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    transition: all 0.4s ease;
+    height: 100%;
+    width: 100%;
+    max-width: 360px; // Giới hạn chiều rộng để card gọn gàng hơn trên desktop
+
+    &:hover {
+      transform: translateY(-8px);
+
+      .img-holder {
+        transform: scale(1.05); // Hiệu ứng zoom nhẹ hình ảnh khi di chuột vào card
+      }
+    }
+
+    /* IMAGE BOX */
+    .protection-media {
+      width: 100%;
+      height: 400px; // Thu nhỏ chiều cao ảnh để card cân đối hơn
+      overflow: hidden;
+      border-radius: 28px 28px 0 0; // Bo góc phía trên ôm sát hình ảnh
+      position: relative;
+
+      .img-holder {
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        transition: transform 0.6s ease;
+        cursor: pointer;
+      }
+    }
+
+    &:nth-child(1) .protection-media {
+      background-color: #ffffff;
+    }
+
+    &:nth-child(2) .protection-media {
+      background-color: #383838;
+    }
+
+    &:nth-child(3) .protection-media {
+      background-color: #ffffff;
+    }
+
+    .protection-content {
+     padding: 15px 15px 20px;
+      background: transparent;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      text-align: center;
+
+      .name {
+        font-size: 22px;
+        font-weight: 800;
+        color: #000;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .desc {
+        font-size: 15px;
+        line-height: 1.6;
+        color: #222;
+        font-weight: 400;
+        text-align: center;
+      }
+    }
+  }
+}
+
+@include m.respond-down('lg') {
+  .section-protection {
+    padding: 60px 0;
+
+    .protection-list {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      justify-items: center;
+    }
+
+    .protection-item {
+      max-width: 460px;
+      .protection-media {
+        height: 300px;
+      }
+    }
+  }
+}
+
+@include m.respond-down('md') {
+  .section-protection {
+    padding: 40px 0;
+
+    .protection-header {
+      .title-h3 { font-size: 16px; }
+      .title-h4 { font-size: 14px; }
+    }
+
+    .protection-item .protection-content {
+      .name { font-size: 14px; }
+      .desc { font-size: 10px; }
+    }
+
+    .protection-list {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      justify-items: center; 
+    }
+
+    .protection-item {
+      max-width: 320px;
+      .protection-media {
+        height: 260px;
+      }
+    }
+  }
+}

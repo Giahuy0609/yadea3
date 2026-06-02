@@ -1,0 +1,33 @@
+@use './variables' as v;
+
+// FLEX
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// UP
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == sm {
+    @media (min-width: v.$breakpoint-sm) { @content; }
+  } @else if $breakpoint == md {
+    @media (min-width: v.$breakpoint-md) { @content; }
+  }
+}
+
+// DOWN
+@mixin respond-down($bp) {
+  @if $bp == sm {
+    @media (max-width: (v.$breakpoint-sm - 1px)) { @content; }
+  } @else if $bp == md {
+    @media (max-width: (v.$breakpoint-md - 1px)) { @content; }
+  } @else if $bp == lg {
+    @media (max-width: (v.$breakpoint-lg - 1px)) { @content; }
+  } @else if $bp == xl {
+    @media (max-width: (v.$breakpoint-xl - 1px)) { @content; }
+  } @else if $bp == xxs {
+    @media (max-width: 300px) { @content; }
+  }
+  
+}
